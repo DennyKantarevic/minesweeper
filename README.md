@@ -1,25 +1,29 @@
-# Minesweeper C++
+# Minesweeper Web
 
-A polished desktop Minesweeper game built in C++ with SFML. It has generated pixel-art sprites, a bomb-click loading screen, animated explosions, multiple difficulties, timer, local leaderboards, controls and leaderboard dropdowns, and retry/difficulty flow after win or loss.
+A polished arcade-style Minesweeper website built with React and Vite. The game runs in the browser on localhost and includes animated start/game-over flows, difficulty settings, timer, controls help, localStorage leaderboards, and custom CSS sprite-style tiles.
 
 ## Features
 
-- Standard Minesweeper rules with first-click-safe mine placement.
-- Recursive reveal for empty spaces.
-- Flagging with Shift + left click.
-- Easy, Medium, and Hard difficulties.
-- Animated loading screen with scatter boxes and a bomb.
-- Explosion particles and mine reveal on loss.
-- Win popup with local score saving.
-- Local `leaderboard.txt` grouped by difficulty.
-- Procedural arcade/pixel-style tile sprites generated at runtime.
-- CMake project layout for macOS and Windows.
+- Fully playable Minesweeper with first-click-safe mine placement.
+- Recursive reveal for empty spaces and border numbers.
+- Win/loss detection with mine reveal on loss.
+- Flagging with Shift + click and right click.
+- Easy, Medium, and Hard difficulty settings.
+- Animated start screen with a clickable bomb and scattering tiles.
+- Explosion effect on mine click.
+- Timer and flags remaining counter.
+- Controls dropdown and leaderboard dropdown.
+- LocalStorage leaderboard with top 5 times per difficulty.
+- Clear/reset leaderboard button.
+- Responsive arcade/pixel-inspired design.
 
 ## Controls
 
 - Windows: Left click = reveal, Shift + click = flag.
 - macOS: Left click = reveal, Shift + click = flag.
-- Use the in-game Controls dropdown for the same reference.
+- Optional: Right click = flag.
+
+The board prevents the browser context menu so right click can be used for flagging.
 
 ## Difficulties
 
@@ -29,113 +33,66 @@ A polished desktop Minesweeper game built in C++ with SFML. It has generated pix
 | Medium | 16 x 16 | 40 |
 | Hard | 30 x 16 | 99 |
 
-## Tech Stack
-
-- C++17
-- SFML 2.6
-- CMake 3.16+
-- Local plain-text leaderboard storage
-
-## Build And Run On macOS
+## Run Locally
 
 Install dependencies:
 
 ```bash
-brew install cmake sfml@2
+npm install
 ```
 
-Build and run:
+Start the Vite dev server:
 
 ```bash
-mkdir -p build
-cd build
-cmake .. -DCMAKE_PREFIX_PATH=/opt/homebrew/opt/sfml@2
-cmake --build .
-./Minesweeper
+npm run dev
 ```
 
-Or from the repo root:
-
-```bash
-./scripts/run-macos.sh
-```
-
-## Localhost Preview Launcher
-
-This is a native desktop game, so the actual SFML game does not run inside a browser. A static localhost preview/launcher is included for quick local access to the launch command:
-
-```bash
-./scripts/serve-preview.sh
-```
-
-Then open:
+Then open the localhost URL printed by Vite, typically:
 
 ```text
-http://127.0.0.1:5173
+http://127.0.0.1:5173/
 ```
 
-## Build And Run On Windows
-
-Install:
-
-- Visual Studio 2022 with the Desktop development with C++ workload.
-- CMake.
-- SFML 2.6, either manually from https://www.sfml-dev.org/download.php or through vcpkg.
-
-With vcpkg:
-
-```powershell
-vcpkg install sfml:x64-windows
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:\path\to\vcpkg\scripts\buildsystems\vcpkg.cmake
-cmake --build build --config Release
-.\build\Release\Minesweeper.exe
-```
-
-With a manual SFML install, point CMake at the SFML CMake package:
-
-```powershell
-cmake -S . -B build -DSFML_DIR=C:\path\to\SFML\lib\cmake\SFML
-cmake --build build --config Release
-.\build\Release\Minesweeper.exe
-```
-
-If Windows cannot find SFML DLLs at runtime, copy the matching SFML `bin` DLLs next to `Minesweeper.exe` or add the SFML `bin` directory to `PATH`.
-
-## Run Tests
+## Scripts
 
 ```bash
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build --output-on-failure
+npm run dev      # Start local Vite dev server
+npm test         # Run Vitest logic tests
+npm run build    # Build production assets into dist/
+npm run preview  # Preview the production build locally
 ```
 
-The tests cover board generation, first-click safety, recursive reveal, flagging, win logic, and leaderboard sorting.
+## Tech Stack
 
-## Screenshots
+- React
+- Vite
+- JavaScript
+- CSS animations and CSS sprite-style art
+- Vitest
+- localStorage
 
-Add screenshots here after running the game locally:
+## GitHub Setup Notes
 
-- Loading screen
-- Active board
-- Game-over popup
-- Leaderboard dropdown
+Recommended repository name:
 
-## GitHub Push
+```text
+minesweeper-web
+```
 
-If GitHub CLI is authenticated, this project can be pushed with:
+If GitHub CLI is authenticated:
 
 ```bash
-gh repo create minesweeper-cpp --public --source=. --remote=origin --push
+gh repo create minesweeper-web --public --source=. --remote=origin --push
 ```
 
 Manual push alternative:
 
 ```bash
-git remote add origin https://github.com/YOUR_USERNAME/minesweeper-cpp.git
+git remote add origin https://github.com/YOUR_USERNAME/minesweeper-web.git
 git branch -M main
 git push -u origin main
 ```
 
 ## Local Data
 
-Completion times are saved to `leaderboard.txt` in the working directory. That file is ignored by Git so local scores stay local.
+Leaderboard entries are stored in browser `localStorage` under this app's origin. Use the in-game Reset leaderboard button to clear saved times.

@@ -1,0 +1,109 @@
+.start-bomb {
+  animation: bombPulse 1.2s ease-in-out infinite;
+}
+
+.start-screen.is-detonating .start-bomb {
+  animation: bombPop 0.48s ease forwards;
+}
+
+.start-screen.is-detonating .start-box {
+  animation: scatterBox 0.95s cubic-bezier(0.15, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--delay);
+}
+
+.start-screen.is-detonating .start-copy {
+  animation: fadeSlide 0.7s ease forwards;
+}
+
+.tile.is-revealed {
+  animation: revealPop 0.18s ease-out;
+}
+
+.blast-origin::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.9), rgba(239, 71, 111, 0.28) 42%, transparent 68%);
+  animation: blastRing 0.62s ease-out forwards;
+  pointer-events: none;
+}
+
+.game-modal {
+  animation: modalIn 0.24s ease-out;
+}
+
+@keyframes bombPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes bombPop {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.2) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes scatterBox {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(0.45);
+  }
+}
+
+@keyframes fadeSlide {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes revealPop {
+  from {
+    transform: scale(0.78);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes blastRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.25);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
