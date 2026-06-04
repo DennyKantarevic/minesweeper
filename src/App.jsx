@@ -5,6 +5,13 @@ import StartScreen from './components/StartScreen.jsx';
 import TopBar from './components/TopBar.jsx';
 import { addScore, clearScores, readScores } from './logic/leaderboard.js';
 import { createGame, DIFFICULTIES, revealTile, toggleFlag } from './logic/minesweeper.js';
+import {
+  createTimerState,
+  resetTimer,
+  startTimer,
+  stopTimer,
+  tickTimer,
+} from './logic/timer.js';
 
 function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
@@ -20,40 +27,44 @@ export default function App() {
   const [scene, setScene] = useState('start');
   const [difficulty, setDifficulty] = useState('easy');
   const [game, setGame] = useState(() => createGame('easy', makeSeed()));
-  const [elapsed, setElapsed] = useState(0);
+  const [timer, setTimer] = useState(() => createTimerState());
   const [scores, setScores] = useState(() => readScores());
   const [blastCell, setBlastCell] = useState(null);
   const [lastResult, setLastResult] = useState(null);
   const scoreSavedRef = useRef(false);
-
-  const config = DIFFICULTIES[difficulty];
+  const finalizingRef = useRef(false);
 
   useEffect(() => {
-    if (scene !== 'playing' || game.status !== 'playing' || !game.startedAt) {
+    if (scene !== 'playing' || !timer.running) {
       return undefined;
     }
 
     const id = window.setInterval(() => {
-      setElapsed(Math.floor((Date.now() - game.startedAt) / 1000));
-    }, 300);
+      setTimer((current) => tickTimer(current));
+    }, 1000);
 
     return () => window.clearInterval(id);
-  }, [game.startedAt, game.status, scene]);
+  }, [scene, timer.running]);
 
   useEffect(() => {
     if (game.status === 'won' && !scoreSavedRef.current) {
-      const seconds = Math.max(1, Math.floor((Date.now() - game.startedAt) / 1000));
-      setElapsed(seconds);
+      const stopped = stopTimer(timer);
+      const seconds = Math.max(1, stopped.elapsed);
+      setTimer(stopped);
       setScores(addScore(game.difficulty, seconds));
       scoreSavedRef.current = true;
+      finalizingRef.current = true;
       setLastResult({ type: 'won', seconds });
     }
 
     if (game.status === 'lost' && !lastResult) {
-      const seconds = game.startedAt ? Math.floor((Date.now() - game.startedAt) / 1000) : elapsed;
+      const stopped = stopTimer(timer);
+      const seconds = stopped.elapsed;
+      setTimer(stopped);
+      finalizingRef.current = true;
       setLastResult({ type: 'lost', seconds });
     }
-  }, [elapsed, game, lastResult]);
+  }, [game, lastResult, timer]);
 
   const boardClass = useMemo(() => {
     return `board-frame difficulty-${difficulty}`;
@@ -63,10 +74,11 @@ export default function App() {
     const nextGame = createGame(nextDifficulty, makeSeed());
     setDifficulty(nextDifficulty);
     setGame(nextGame);
-    setElapsed(0);
+    setTimer(resetTimer());
     setBlastCell(null);
     setLastResult(null);
     scoreSavedRef.current = false;
+    finalizingRef.current = false;
     setScene('playing');
   }
 
@@ -77,6 +89,12 @@ export default function App() {
   function handleReveal(x, y) {
     setGame((current) => {
       const next = revealTile(current, x, y);
+      if (next !== current && current.status === 'ready') {
+        setTimer((currentTimer) => startTimer(currentTimer));
+      }
+      if (next !== current && (next.status === 'lost' || next.status === 'won') && !finalizingRef.current) {
+        setTimer((currentTimer) => stopTimer(currentTimer));
+      }
       if (next !== current && next.status === 'lost') {
         setBlastCell({ x, y, id: `${x}-${y}-${Date.now()}` });
       }
@@ -102,7 +120,7 @@ export default function App() {
           <TopBar
             difficulty={difficulty}
             difficulties={DIFFICULTIES}
-            elapsed={formatTime(elapsed)}
+            elapsed={formatTime(timer.elapsed)}
             flagsRemaining={Math.max(0, game.mineCount - game.flagsPlaced)}
             onDifficultyChange={changeDifficulty}
             onNewGame={() => startGame(difficulty)}
@@ -132,4 +150,3 @@ export default function App() {
     </main>
   );
 }
-
