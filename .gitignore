@@ -22,6 +22,7 @@ compile_commands.json
 # Local game data
 leaderboard.txt
 test_leaderboard*_tmp.txt
+.preview-server.pid
 
 # IDE/editor
 .vscode/

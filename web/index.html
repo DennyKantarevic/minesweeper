@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minesweeper C++ Local Launcher</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div class="preview" aria-hidden="true">
+          <div class="topbar">
+            <span>Easy</span>
+            <span>00:12</span>
+            <span>Flags 07</span>
+          </div>
+          <div class="board">
+            <span class="tile hidden"></span>
+            <span class="tile one">1</span>
+            <span class="tile two">2</span>
+            <span class="tile hidden"></span>
+            <span class="tile flag"></span>
+            <span class="tile empty"></span>
+            <span class="tile empty"></span>
+            <span class="tile one">1</span>
+            <span class="tile hidden"></span>
+            <span class="tile hidden"></span>
+            <span class="tile empty"></span>
+            <span class="tile bomb"></span>
+            <span class="tile two">2</span>
+            <span class="tile hidden"></span>
+            <span class="tile hidden"></span>
+            <span class="tile one">1</span>
+            <span class="tile empty"></span>
+            <span class="tile empty"></span>
+            <span class="tile one">1</span>
+            <span class="tile hidden"></span>
+            <span class="tile hidden"></span>
+            <span class="tile hidden"></span>
+            <span class="tile flag"></span>
+            <span class="tile hidden"></span>
+            <span class="tile hidden"></span>
+          </div>
+        </div>
+
+        <div class="copy">
+          <p class="eyebrow">Local desktop build</p>
+          <h1 id="title">Minesweeper C++</h1>
+          <p class="summary">
+            This localhost page previews the SFML game and gives you the exact terminal command to start the native desktop app.
+          </p>
+          <div class="command-card">
+            <p class="label">Launch command</p>
+            <pre id="launch-command">cd /Users/dennykantarevic/Documents/Projects/minesweeper/build
+./Minesweeper</pre>
+            <button id="copy-command" type="button">Copy command</button>
+          </div>
+          <p class="note">
+            Browsers cannot directly run local desktop executables for security reasons. Keep this page open as the local launcher and run the command in Terminal.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
+

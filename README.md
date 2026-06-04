@@ -60,6 +60,20 @@ Or from the repo root:
 ./scripts/run-macos.sh
 ```
 
+## Localhost Preview Launcher
+
+This is a native desktop game, so the actual SFML game does not run inside a browser. A static localhost preview/launcher is included for quick local access to the launch command:
+
+```bash
+./scripts/serve-preview.sh
+```
+
+Then open:
+
+```text
+http://127.0.0.1:5173
+```
+
 ## Build And Run On Windows
 
 Install:
@@ -125,4 +139,3 @@ git push -u origin main
 ## Local Data
 
 Completion times are saved to `leaderboard.txt` in the working directory. That file is ignored by Git so local scores stay local.
-
