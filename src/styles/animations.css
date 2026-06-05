@@ -1,9 +1,9 @@
 .start-bomb {
-  animation: bombPulse 1.2s ease-in-out infinite;
+  animation: bombPulse 1.25s steps(2, end) infinite;
 }
 
 .start-screen.is-detonating .start-bomb {
-  animation: bombPop 0.48s ease forwards;
+  animation: bombPop 0.48s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
 }
 
 .start-screen.is-detonating .start-box {
@@ -11,35 +11,70 @@
   animation-delay: var(--delay);
 }
 
-.start-screen.is-detonating .start-copy {
-  animation: fadeSlide 0.7s ease forwards;
+.start-screen.is-detonating .title-sign {
+  animation: signKick 0.7s ease forwards;
+}
+
+.tile.is-hidden,
+.tile.is-flagged {
+  animation: tileSettle 0.18s ease-out;
 }
 
 .tile.is-revealed {
   animation: revealPop 0.18s ease-out;
 }
 
+.is-flagged .flag-sprite {
+  animation: flagPop 0.22s cubic-bezier(0.16, 1.2, 0.3, 1.08);
+}
+
+.is-mine .bomb-sprite {
+  animation: minePulse 0.9s steps(2, end) infinite;
+}
+
+.blast-origin {
+  animation: tileShake 0.28s linear;
+}
+
 .blast-origin::after {
   content: "";
   position: absolute;
-  inset: -12px;
+  inset: -16px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 209, 102, 0.9), rgba(239, 71, 111, 0.28) 42%, transparent 68%);
-  animation: blastRing 0.62s ease-out forwards;
+  background:
+    radial-gradient(circle, rgba(241, 184, 45, 0.95), rgba(201, 68, 50, 0.45) 42%, transparent 70%);
+  animation: blastRing 0.64s ease-out forwards;
   pointer-events: none;
 }
 
 .game-modal {
-  animation: modalIn 0.24s ease-out;
+  animation: modalSlam 0.26s cubic-bezier(0.2, 1.35, 0.35, 1);
+}
+
+.loss-modal {
+  animation: modalSlam 0.26s cubic-bezier(0.2, 1.35, 0.35, 1), modalRattle 0.3s linear 0.24s;
+}
+
+.win-modal::after {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 20%, var(--warning) 0 4px, transparent 5px),
+    radial-gradient(circle at 82% 18%, var(--cream) 0 4px, transparent 5px),
+    radial-gradient(circle at 22% 84%, var(--orange) 0 4px, transparent 5px),
+    radial-gradient(circle at 90% 72%, var(--sand) 0 4px, transparent 5px);
+  animation: confettiBlink 0.8s steps(3, end) infinite;
 }
 
 @keyframes bombPulse {
   0%,
   100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1) rotate(-1deg);
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.06);
+    transform: translate(-50%, -50%) scale(1.06) rotate(1deg);
   }
 }
 
@@ -48,12 +83,12 @@
     transform: translate(-50%, -50%) scale(1);
     opacity: 1;
   }
-  70% {
-    transform: translate(-50%, -50%) scale(1.35);
-    opacity: 0.92;
+  65% {
+    transform: translate(-50%, -50%) scale(1.32) rotate(9deg);
+    opacity: 0.95;
   }
   100% {
-    transform: translate(-50%, -50%) scale(0.2) rotate(22deg);
+    transform: translate(-50%, -50%) scale(0.18) rotate(24deg);
     opacity: 0;
   }
 }
@@ -65,23 +100,69 @@
   }
   100% {
     opacity: 0;
-    transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(0.45);
+    transform: translate(var(--dx), var(--dy)) rotate(190deg) scale(0.48);
   }
 }
 
-@keyframes fadeSlide {
+@keyframes signKick {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    transform: translate(-6px, -12px) rotate(-2deg);
+  }
+}
+
+@keyframes tileSettle {
+  from {
+    transform: translateY(-2px);
+  }
   to {
-    opacity: 0;
-    transform: translateY(-16px);
+    transform: translateY(0);
   }
 }
 
 @keyframes revealPop {
   from {
-    transform: scale(0.78);
+    transform: scale(0.78) rotate(-2deg);
   }
   to {
-    transform: scale(1);
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes flagPop {
+  0% {
+    transform: scale(0.35) rotate(-12deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes minePulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(241, 184, 45, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 9px rgba(241, 184, 45, 0.9));
+  }
+}
+
+@keyframes tileShake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3px, 2px);
+  }
+  50% {
+    transform: translate(3px, -2px);
+  }
+  75% {
+    transform: translate(-2px, -1px);
   }
 }
 
@@ -92,18 +173,43 @@
   }
   100% {
     opacity: 0;
-    transform: scale(2.25);
+    transform: scale(2.35);
   }
 }
 
-@keyframes modalIn {
+@keyframes modalSlam {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.96);
+    transform: translateY(-24px) rotate(-1.5deg) scale(0.94);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) rotate(0) scale(1);
   }
 }
 
+@keyframes modalRattle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes confettiBlink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}

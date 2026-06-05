@@ -26,12 +26,22 @@ export default function StartScreen({ onStart }) {
   return (
     <section className={`start-screen ${detonating ? 'is-detonating' : ''}`}>
       <div className="start-copy">
-        <p className="eyebrow">Pixel clearance crew</p>
-        <h1>Minesweeper Web</h1>
-        <p>Click the bomb to blast into the board.</p>
+        <div className="title-sign">
+          <span className="title-rivet title-rivet-left" aria-hidden="true" />
+          <span className="title-rivet title-rivet-right" aria-hidden="true" />
+          <p className="eyebrow">Bomb Squad Puzzle Cabinet</p>
+          <h1>
+            <span>Mine</span>
+            <span>Sweeper</span>
+          </h1>
+          <p className="title-ticket">Web detonation lab</p>
+        </div>
+        <p className="start-instruction">Click the live bomb to arm the board.</p>
       </div>
 
       <div className="start-grid" aria-hidden="true">
+        <span className="caution-tape tape-one" />
+        <span className="caution-tape tape-two" />
         {boxes.map((box) => (
           <span
             key={box.id}
@@ -50,4 +60,3 @@ export default function StartScreen({ onStart }) {
     </section>
   );
 }
-
