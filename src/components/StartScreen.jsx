@@ -1,7 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+const START_TRANSITION_MS = 1550;
 
 export default function StartScreen({ onStart }) {
   const [detonating, setDetonating] = useState(false);
+  const transitionTimeoutRef = useRef(null);
   const boxes = useMemo(() => {
     return Array.from({ length: 45 }, (_, index) => {
       const row = Math.floor(index / 9);
@@ -15,12 +18,21 @@ export default function StartScreen({ onStart }) {
     });
   }, []);
 
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(transitionTimeoutRef.current);
+    };
+  }, []);
+
   function handleStart() {
     if (detonating) {
       return;
     }
     setDetonating(true);
-    window.setTimeout(onStart, 1050);
+    transitionTimeoutRef.current = window.setTimeout(() => {
+      transitionTimeoutRef.current = null;
+      onStart();
+    }, START_TRANSITION_MS);
   }
 
   return (
@@ -39,9 +51,10 @@ export default function StartScreen({ onStart }) {
         <p className="start-instruction">Click the live bomb to arm the board.</p>
       </div>
 
-      <div className="start-grid" aria-hidden="true">
-        <span className="caution-tape tape-one" />
-        <span className="caution-tape tape-two" />
+      <div className="start-grid start-board" aria-hidden="true">
+        <span className="board-nail top-left" />
+        <span className="caution-tape tape-one top-left" />
+        <span className="caution-tape tape-two bottom-right" />
         {boxes.map((box) => (
           <span
             key={box.id}
@@ -53,7 +66,13 @@ export default function StartScreen({ onStart }) {
             }}
           />
         ))}
-        <button className="start-bomb" type="button" onClick={handleStart} aria-label="Start game">
+        <button
+          className="start-bomb"
+          type="button"
+          onClick={handleStart}
+          disabled={detonating}
+          aria-label="Start game"
+        >
           <span className="bomb-sprite large" />
         </button>
       </div>

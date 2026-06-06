@@ -778,6 +778,7 @@ option {
   box-shadow:
     16px 16px 0 var(--shadow),
     inset 0 0 0 4px rgba(214, 184, 118, 0.18);
+  transform-origin: 34px 34px;
   transform: rotate(1.3deg) translateY(38px);
 }
 
@@ -803,18 +804,48 @@ option {
   border: 3px solid var(--black);
 }
 
+.board-nail {
+  position: absolute;
+  z-index: 6;
+  left: 18px;
+  top: 18px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 34%, var(--cream) 0 3px, transparent 4px),
+    radial-gradient(circle, var(--brass) 0 8px, #60461c 9px 11px, var(--black) 12px);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.36),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.board-nail::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  width: 14px;
+  height: 3px;
+  background: rgba(15, 13, 10, 0.56);
+  transform: rotate(-18deg);
+}
+
 .tape-one {
-  left: -24px;
-  top: 20px;
-  width: 160px;
-  transform: rotate(-9deg);
+  left: -16px;
+  top: 12px;
+  width: 156px;
+  transform: rotate(-8deg);
+  transform-origin: 18px 50%;
 }
 
 .tape-two {
-  right: -32px;
-  bottom: 42px;
-  width: 190px;
-  transform: rotate(8deg);
+  right: -18px;
+  bottom: 16px;
+  width: 184px;
+  transform: rotate(7deg);
+  transform-origin: calc(100% - 18px) 50%;
 }
 
 .start-bomb {
@@ -834,6 +865,11 @@ option {
   box-shadow:
     0 0 0 10px rgba(241, 184, 45, 0.12),
     11px 11px 0 var(--shadow);
+}
+
+.start-bomb:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
 .modal-backdrop {
