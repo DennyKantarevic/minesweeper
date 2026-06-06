@@ -4,7 +4,7 @@ A polished browser-based Minesweeper game with custom visual styling, an animate
 
 ## Live Demo
 
-Vercel URL: pending deployment.
+https://minesweeper-eight-zeta.vercel.app
 
 ## Features
 
