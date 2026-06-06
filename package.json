@@ -1,5 +1,5 @@
 {
-  "name": "minesweeper-web",
+  "name": "minesweeper",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -21,4 +21,3 @@
     "jsdom": "^27.3.0"
   }
 }
-

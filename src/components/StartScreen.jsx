@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-const START_TRANSITION_MS = 1550;
+const START_TRANSITION_MS = 2550;
 
 export default function StartScreen({ onStart }) {
   const [detonating, setDetonating] = useState(false);
